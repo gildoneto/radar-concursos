@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Radar de Concursos</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<header class="topo">
+    <div class="container topo-conteudo">
+        <a class="marca" th:href="@{/}">Radar de Concursos</a>
+        <a class="botao botao-claro" th:href="@{/concursos/novo}">Adicionar concurso</a>
+    </div>
+</header>
+
+<main class="container conteudo">
+    <section class="introducao">
+        <p class="sobretitulo">Projeto de aprendizagem em QA</p>
+        <h1>Concursos em um só lugar</h1>
+        <p>Cadastre oportunidades, acompanhe datas e pratique cenários de teste em uma aplicação real.</p>
+    </section>
+
+    <div class="aviso">
+        Os concursos exibidos inicialmente são fictícios e servem apenas para demonstração.
+    </div>
+
+    <section aria-labelledby="lista-titulo">
+        <div class="secao-cabecalho">
+            <div>
+                <h2 id="lista-titulo">Concursos cadastrados</h2>
+                <p th:text="${#lists.size(concursos)} + ' registro(s)'">0 registros</p>
+            </div>
+            <a class="botao botao-principal" th:href="@{/concursos/novo}">Novo concurso</a>
+        </div>
+
+        <div class="estado-vazio" th:if="${#lists.isEmpty(concursos)}">
+            <h3>Nenhum concurso cadastrado</h3>
+            <p>Adicione o primeiro concurso para começar.</p>
+        </div>
+
+        <div class="tabela-container" th:unless="${#lists.isEmpty(concursos)}">
+            <table>
+                <thead>
+                <tr>
+                    <th scope="col">Concurso</th>
+                    <th scope="col">Cargo e localidade</th>
+                    <th scope="col">Inscrições</th>
+                    <th scope="col">Data da prova</th>
+                    <th scope="col"><span class="sr-only">Ações</span></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="concurso : ${concursos}">
+                    <td>
+                        <strong th:text="${concurso.nome}">Nome do concurso</strong>
+                        <span class="texto-secundario" th:text="${concurso.orgao}">Órgão</span>
+                    </td>
+                    <td>
+                        <span th:text="${concurso.cargo}">Cargo</span>
+                        <span class="texto-secundario" th:text="${concurso.localidade}">Localidade</span>
+                    </td>
+                    <td>
+                        <span th:text="${#temporals.format(concurso.inicioInscricoes, 'dd/MM/yyyy')}">01/01/2027</span>
+                        <span class="texto-secundario">
+                            até <span th:text="${#temporals.format(concurso.fimInscricoes, 'dd/MM/yyyy')}">01/02/2027</span>
+                        </span>
+                    </td>
+                    <td th:text="${#temporals.format(concurso.dataProva, 'dd/MM/yyyy')}">01/03/2027</td>
+                    <td class="acoes">
+                        <a class="botao botao-secundario"
+                           th:href="@{/concursos/{id}/editar(id=${concurso.id})}">Editar</a>
+                        <form th:action="@{/concursos/{id}/excluir(id=${concurso.id})}" method="post">
+                            <button class="botao botao-perigo" type="submit"
+                                    th:attr="aria-label='Excluir ' + ${concurso.nome}">Excluir</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<footer class="rodape">
+    <div class="container">Feito para aprender, testar e evoluir.</div>
+</footer>
+</body>
+</html>

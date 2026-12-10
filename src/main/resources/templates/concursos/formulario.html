@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${modoEdicao} ? 'Editar concurso | Radar de Concursos' : 'Novo concurso | Radar de Concursos'">
+        Concurso | Radar de Concursos
+    </title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<header class="topo">
+    <div class="container topo-conteudo">
+        <a class="marca" th:href="@{/}">Radar de Concursos</a>
+        <a class="botao botao-claro" th:href="@{/}">Voltar para a lista</a>
+    </div>
+</header>
+
+<main class="container conteudo conteudo-formulario">
+    <a class="link-voltar" th:href="@{/}">← Voltar para concursos</a>
+    <section class="cartao-formulario">
+        <p class="sobretitulo">Cadastro de concurso</p>
+        <h1 th:text="${modoEdicao} ? 'Editar concurso' : 'Adicionar concurso'">Adicionar concurso</h1>
+        <p>Preencha os dados. As datas devem seguir a ordem: início das inscrições, fim das inscrições e prova.</p>
+
+        <form th:action="${acao}" th:object="${concurso}" method="post" novalidate>
+            <div class="erro-geral" th:if="${#fields.hasErrors('*')}">
+                Revise os campos destacados antes de salvar.
+            </div>
+
+            <div class="campo">
+                <label for="nome">Nome do concurso <span aria-hidden="true">*</span></label>
+                <input id="nome" type="text" th:field="*{nome}" required maxlength="120"
+                       th:attr="aria-invalid=${#fields.hasErrors('nome')}">
+                <small class="erro-campo" th:if="${#fields.hasErrors('nome')}"
+                       th:errors="*{nome}">Erro no nome</small>
+            </div>
+
+            <div class="campo">
+                <label for="orgao">Órgão <span aria-hidden="true">*</span></label>
+                <input id="orgao" type="text" th:field="*{orgao}" required maxlength="120"
+                       th:attr="aria-invalid=${#fields.hasErrors('orgao')}">
+                <small class="erro-campo" th:if="${#fields.hasErrors('orgao')}"
+                       th:errors="*{orgao}">Erro no órgão</small>
+            </div>
+
+            <div class="campo">
+                <label for="cargo">Cargo <span aria-hidden="true">*</span></label>
+                <input id="cargo" type="text" th:field="*{cargo}" required maxlength="120"
+                       th:attr="aria-invalid=${#fields.hasErrors('cargo')}">
+                <small class="erro-campo" th:if="${#fields.hasErrors('cargo')}"
+                       th:errors="*{cargo}">Erro no cargo</small>
+            </div>
+
+            <div class="campo">
+                <label for="localidade">Localidade <span aria-hidden="true">*</span></label>
+                <input id="localidade" type="text" th:field="*{localidade}" required maxlength="120"
+                       placeholder="Ex.: São Paulo - SP"
+                       th:attr="aria-invalid=${#fields.hasErrors('localidade')}">
+                <small class="erro-campo" th:if="${#fields.hasErrors('localidade')}"
+                       th:errors="*{localidade}">Erro na localidade</small>
+            </div>
+
+            <div class="campo-duplo">
+                <div class="campo">
+                    <label for="inicioInscricoes">Início das inscrições <span aria-hidden="true">*</span></label>
+                    <input id="inicioInscricoes" type="date" th:field="*{inicioInscricoes}" required
+                           th:attr="aria-invalid=${#fields.hasErrors('inicioInscricoes')}">
+                    <small class="erro-campo" th:if="${#fields.hasErrors('inicioInscricoes')}"
+                           th:errors="*{inicioInscricoes}">Erro na data</small>
+                </div>
+                <div class="campo">
+                    <label for="fimInscricoes">Fim das inscrições <span aria-hidden="true">*</span></label>
+                    <input id="fimInscricoes" type="date" th:field="*{fimInscricoes}" required
+                           th:attr="aria-invalid=${#fields.hasErrors('fimInscricoes')}">
+                    <small class="erro-campo" th:if="${#fields.hasErrors('fimInscricoes')}"
+                           th:errors="*{fimInscricoes}">Erro na data</small>
+                </div>
+            </div>
+
+            <div class="campo">
+                <label for="dataProva">Data da prova <span aria-hidden="true">*</span></label>
+                <input id="dataProva" type="date" th:field="*{dataProva}" required
+                       th:attr="aria-invalid=${#fields.hasErrors('dataProva')}">
+                <small class="erro-campo" th:if="${#fields.hasErrors('dataProva')}"
+                       th:errors="*{dataProva}">Erro na data</small>
+            </div>
+
+            <div class="campo">
+                <label for="linkEdital">Link do edital <span class="texto-secundario">(opcional)</span></label>
+                <input id="linkEdital" type="url" th:field="*{linkEdital}" maxlength="500"
+                       placeholder="https://exemplo.gov.br/edital.pdf">
+            </div>
+
+            <div class="erro-geral" th:if="${#fields.hasGlobalErrors()}">
+                <p th:each="erro : ${#fields.globalErrors()}" th:text="${erro}">Erro de validação</p>
+            </div>
+
+            <div class="erro-geral" th:if="${#fields.hasErrors('periodoValido')}">
+                <p th:errors="*{periodoValido}">Revise a ordem das datas</p>
+            </div>
+
+            <div class="acoes-formulario">
+                <a class="botao botao-secundario" th:href="@{/}">Cancelar</a>
+                <button class="botao botao-principal" type="submit"
+                        th:text="${modoEdicao} ? 'Salvar alterações' : 'Salvar concurso'">Salvar concurso</button>
+            </div>
+        </form>
+    </section>
+</main>
+
+<footer class="rodape">
+    <div class="container">Campos marcados com * são obrigatórios.</div>
+</footer>
+</body>
+</html>
