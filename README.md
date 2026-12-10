@@ -4,6 +4,8 @@ Aplicação web de aprendizagem para praticar fundamentos de desenvolvimento e Q
 
 O projeto foi pensado para evoluir junto com os estudos. Ele começa pequeno, com uma interface web, regras de negócio fáceis de entender e testes automatizados que servem de exemplos.
 
+Repositório no GitHub: https://github.com/gildoneto/radar-concursos
+
 > **Atenção:** os concursos e as datas pré-cadastrados são fictícios. Eles não representam editais ou calendários oficiais.
 
 ## O que já é possível fazer
@@ -59,10 +61,10 @@ Confirme que a versão principal é 21 ou superior. Se o comando não existir ou
 
 ## Baixar e abrir o projeto
 
-Depois que o repositório estiver publicado no GitHub, clone-o com a URL apresentada pelo GitHub:
+Clone o repositório com a URL pública do projeto:
 
 ```bash
-git clone <URL-DO-REPOSITORIO>
+git clone https://github.com/gildoneto/radar-concursos.git
 cd radar-concursos
 ```
 
@@ -76,13 +78,13 @@ Este projeto já contém um repositório Git local. Para publicar a primeira ver
 2. Na pasta do projeto, associe o repositório remoto e envie os arquivos:
 
 ```bash
-git remote add origin https://github.com/SEU-USUARIO/radar-concursos.git
+git remote add origin https://github.com/gildoneto/radar-concursos.git
 git add .
 git commit -m "feat: cria aplicação inicial de concursos"
 git push -u origin main
 ```
 
-Substitua `SEU-USUARIO` pelo seu nome de usuário do GitHub. Se preferir, o GitHub Desktop também pode publicar o repositório local usando **Publish repository**.
+Se preferir, o GitHub Desktop também pode publicar o repositório local usando **Publish repository**.
 
 ## Executar a aplicação
 
