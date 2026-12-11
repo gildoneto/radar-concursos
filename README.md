@@ -162,6 +162,10 @@ Os documentos gerados pelas aulas ficam em [`docs/aulas/`](docs/aulas/) e servem
 - [Resumo da Aula 2 — Fundamentos + BDD](docs/aulas/Resumo%20Aula%202%20-%20Fundamentos%20%2B%20BDD.pdf): fundamentos de testes e BDD.
 - [Guia da Academia QE — Allan Lauzid](https://allanlauzid.github.io/guia-academia-qe/#home): material complementar para apoiar os estudos dos alunos. O guia oferece contexto educacional, mas não altera as regras atuais da aplicação.
 
+### Atividades práticas
+
+- [Atividade 1 — Compras online de roupas](docs/atividades/atividade-1-compras-online.md): histórias de usuário, site de prática e instruções de entrega.
+
 ## Exemplos de cenários BDD
 
 Os cenários abaixo são exemplos para discutir comportamento e critérios de aceite antes de automatizá-los:
