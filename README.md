@@ -160,6 +160,7 @@ O console é apenas um recurso de aprendizagem local, não uma configuração pa
 Os documentos gerados pelas aulas ficam em [`docs/aulas/`](docs/aulas/) e servem de apoio aos estudos e de contexto para contribuições ao projeto:
 
 - [Resumo da Aula 2 — Fundamentos + BDD](docs/aulas/Resumo%20Aula%202%20-%20Fundamentos%20%2B%20BDD.pdf): fundamentos de testes e BDD.
+- [Guia da Academia QE — Allan Lauzid](https://allanlauzid.github.io/guia-academia-qe/#home): material complementar para apoiar os estudos dos alunos. O guia oferece contexto educacional, mas não altera as regras atuais da aplicação.
 
 ## Exemplos de cenários BDD
 
