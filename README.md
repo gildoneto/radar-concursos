@@ -155,6 +155,12 @@ Use estes dados de conexão:
 
 O console é apenas um recurso de aprendizagem local, não uma configuração para publicar em produção.
 
+## Materiais das aulas
+
+Os documentos gerados pelas aulas ficam em [`docs/aulas/`](docs/aulas/) e servem de apoio aos estudos e de contexto para contribuições ao projeto:
+
+- [Resumo da Aula 2 — Fundamentos + BDD](docs/aulas/Resumo%20Aula%202%20-%20Fundamentos%20%2B%20BDD.pdf): fundamentos de testes e BDD.
+
 ## Exemplos de cenários BDD
 
 Os cenários abaixo são exemplos para discutir comportamento e critérios de aceite antes de automatizá-los:

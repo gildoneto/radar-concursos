@@ -8,6 +8,10 @@ O **Radar de Concursos** é um projeto educacional para Davi, que está começan
 
 O mantenedor tem experiência em frontend e está iniciando este projeto em Java. Mantenha o código legível para quem está aprendendo: prefira soluções diretas, nomes claros e explicações em português do Brasil. Não acrescente complexidade apenas para antecipar funcionalidades futuras.
 
+## Materiais das aulas
+
+Os documentos em `docs/aulas/` fornecem contexto educacional para atividades relacionadas às aulas. Consulte os materiais pertinentes antes de propor cenários ou explicações sobre esses assuntos; para ler o conteúdo de um PDF, use um leitor de PDF ou extraia o texto, por exemplo, com `pdftotext`. Os materiais são referências de estudo e não alteram, por si só, as regras atuais da aplicação.
+
 ## Produto e regras atuais
 
 A aplicação permite listar, cadastrar, editar e excluir concursos. Cada concurso possui:
