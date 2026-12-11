@@ -1,53 +1,83 @@
-# Atividade 1 — Compras online de roupas
+Funcionalidade: Lista de tarefas
+  Exemplo independente da atividade de compras, para demonstrar a estrutura Gherkin.
 
-## Objetivo
+  Cenário: adicionar uma tarefa à lista
+    Dado que estou na lista de tarefas
+    Quando adiciono a tarefa "Estudar Gherkin"
+    Então vejo "Estudar Gherkin" na lista
 
-Praticar Quality Engineering em um projeto web de compras online, explorando o fluxo de compra de roupas e vestuário.
 
-## Projeto
 
-**Compras Online de Roupas**
+                    
+------------------------------------------------------------------------------
 
-Como usuário, eu gostaria de realizar compras online de roupas e vestuários para que eu possa ter mais tempo para realizar outras atividades.
+                            ATIVIDADE
 
-## Histórias de usuário
+Gherkin
 
-### Cadastro
+Funcionalidade: Cadastro do usuario ()
 
-Como usuário, gostaria de criar uma conta no site de compras online para que eu possa realizar compras.
+    Cenário: Usuario quer cadastrar no site para efetuar compras:
 
-### Login
+        Dado  que o usuarios acessa a página de login/singup "/login"
+        quando preenche os campos com dados válidos
+        E  Clica em "singup"
+        E  È redirecionado para pagina de Account information "/Singup"
+        E  preenche os campos de cadastro de forma correta
+        E  Clica em "Create Account" 
+        Então  visualiza a mensagem "ACCOUNT CREATED!"
 
-Como usuário, gostaria de realizar o login no site para realizar compras online.
 
-### Carrinho de compras
+--------------------------------------------------------------------------
 
-Como usuário, gostaria de poder adicionar e/ou remover novos produtos do site no carrinho de compras para dar maior flexibilidade no fluxo de compra e finalização do pedido.
 
-### Atendimento ao cliente
+Funcionalidade: Atendimento ao Cliente (Contact Us)
 
-Como usuário, gostaria de poder registrar uma mensagem no Atendimento ao Cliente para que minhas dúvidas e/ou problemas sejam solucionados.
+    Cenário: Enviar mensagem de atendimento com sucesso
+        
+        Dado que o usuário acessa a página "Contact Us"
+        Quando preenche os campos "Name", "Email", "Subject" e "Message" com dados válidos
+        E anexa um arquivo válido ( Não obrigatorio)
+        E clicar no botão "Submit"
+        E confirma o alerta do navegador
+        Então o sistema deve exibir a mensagem "Success! Your details have been submitted successfully."
 
-### Efetivar compra
 
-Como usuário, gostaria de poder finalizar o processo de compra a partir do carrinho com os produtos escolhidos.
+--------------------------------------------------------------------------------
 
-## Ambiente de prática
 
-[Automation Exercise](https://automationexercise.com/)
+Funcionalidade: Login
 
-## Escrita dos cenários Gherkin
+    Cenário: Usuario quer fazer o login no site para efetuar compras:
 
-O arquivo [`atividade-1-compras-online.feature`](atividade-1-compras-online.feature) contém um cenário de exemplo independente da atividade de compras. Usem a estrutura como referência e escrevam os cenários da atividade sem ajuda de IA.
+        Dado  que o usuarios acessa a página de login/singup "/login"
+        Quando preenche os campos com dados válidos
+        E  Clica em "Login"
+        Então  È redirecionado para pagina inicial do site ja "Logado"
 
-## Entrega
 
-- **Formato:** PDF.
-- **Prazo informado no material:** domingo, 13 de dezembro, às 23h59.
-- **Enviar para:** [QE.ACADEMIA@ACCENTURE.COM](mailto:QE.ACADEMIA@ACCENTURE.COM).
+--------------------------------------------------------------------------------
 
-## Referência
 
-Atividade apresentada pelo professor da Academia QE. A imagem original está em [`entrega_1.png`](entrega_1.png).
 
-> Esta atividade usa um site de prática externo. Ela serve como material de estudo e não altera as funcionalidades ou regras atuais do Radar de Concursos.
+
+
+
+
+
+
+
+---------------------------------------------------------------------------------
+
+Funcionalidade: Checkout de vendas
+
+    Cenário: Usuario quer Efetuar a compra:
+
+        Dado  que o usuarios acessa a página de carrinho de compras com itens /view_cart
+        Quando Clica em "Proceed To Checkout"
+        E é redirecionado para página de review do pedido "Review Your Order"
+        E  Clica em "Place Order"
+        E é redirecionado para página de pagamento "Payment"
+        E  Preenche os dados de pagamento válidos
+        E  Clica em "Pay and Confirm Order"
+        Então  Visualiza a mensagem de confirmação do pedido "Order Placed"
