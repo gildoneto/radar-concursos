@@ -164,7 +164,7 @@ Os documentos gerados pelas aulas ficam em [`docs/aulas/`](docs/aulas/) e servem
 
 ### Atividades práticas
 
-- [Atividade 1 — Compras online de roupas](docs/atividades/atividade-1-compras-online.md): histórias de usuário, site de prática e instruções de entrega.
+- [Atividade 1 — Compras online de roupas](docs/atividades/atividade-1-compras-online.feature): histórias de usuário, site de prática e instruções de entrega.
 
 ## Exemplos de cenários BDD
 
