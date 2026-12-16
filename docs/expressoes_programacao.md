@@ -1,6 +1,16 @@
 # Expressões de programação para ter em mente
 
+## Objeto:
+
+## Array [Lista]:
+
+## variavel e constante:
+
+## Case sensitive: 
+
 ## Overengenering:
+
+## hardcoded (valores hardcoded):
 
 ## Baby Steps:
 
